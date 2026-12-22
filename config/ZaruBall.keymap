@@ -15,22 +15,10 @@
 #define SYSTEM   4
 #define FUNCTION 7
 #define ALTFN    8
-#define SCROLL   2
 
 // スクロール量の設定
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
-
-/ {
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-
-        tri_layer {
-            if-layers = <2 3>;
-            then-layer = <4>;
-        };
-    };
-};
 
 / {
     behaviors {
@@ -44,25 +32,13 @@
             tap-ms = <20>; // スクロールのタップ時間
         };
 
-        td0: tap_dance_0 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&mt LALT LANG2>, <&mo WINDOW>, <&mo NUMBER>;
-        };
 
-        td1: tap_dance_1 {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <200>;
-            bindings = <&mt RCTL LANG1>, <&mo WINDOW>, <&mo NUMBER>;
-        };
 
         ht_sk_symbol: ht_sk_symbol {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
-            bindings = <&sk>, <&mo>;
+            bindings = <&mo>, <&sk>;
             display-name = "HT_SK_SYMBOL";
         };
 
@@ -79,7 +55,7 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&ht_sk_symbol LSHFT 6>, <&key_repeat>;
+            bindings = <&ht_sk_symbol 6 LSHFT>, <&key_repeat>;
 
             display-name = "TD_STICKY_REPEAT";
         };
@@ -97,16 +73,6 @@
             display-name = "SandS";
         };
 
-        rclk_wds: rclk_wds {
-            compatible = "zmk,behavior-hold-tap";
-            label = "RCLK_WDS";
-            bindings = <&wds>, <&rclk>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <230>;
-            flavor = "tap-preferred";
-            hold-trigger-key-positions = <67 76 49>;
-        };
 
         // Hold = numeric layer (layer 1), Tap = right click
         lt_rclk: lt_rclk {
@@ -152,7 +118,7 @@
             compatible = "zmk,behavior-tap-dance";
             label = "KAKKO";
             #binding-cells = <0>;
-            bindings = <&lt 5 LS(N8)>, <&kp LS(N9)>;
+            bindings = <&kp LS(N8)>, <&kp LS(N9)>;
         };
 
         hatena: hatena {
@@ -201,14 +167,6 @@
                 <&kp SLASH>;
         };
 
-        alttab: alttab {
-            compatible = "zmk,behavior-sensor-rotate";
-            label = "ALTTAB";
-            #sensor-binding-cells = <0>;
-            bindings = <&kp LA(LS(TAB))>, <&kp LA(TAB)>;
-
-            tap-ms = <3>;
-        };
 
         excel: excel {
             compatible = "zmk,behavior-sensor-rotate";
@@ -219,14 +177,6 @@
             tap-ms = <3>;
         };
 
-        pdf: pdf {
-            compatible = "zmk,behavior-sensor-rotate";
-            label = "PDF";
-            #sensor-binding-cells = <0>;
-            bindings = <&kp LC(LS(TAB))>, <&kp LC(TAB)>;
-
-            tap-ms = <3>;
-        };
 
         vdesktop: vdesktop {
             compatible = "zmk,behavior-sensor-rotate";
@@ -256,48 +206,15 @@
     };
 };
 
-&sl { release-after-ms = <250>; }; // time needed for double click (for mkp_exit_AML)
 / {
     macros {
         // When in AML, move to default layer when key (except mouse button) pressed
 
-        to_layer_0: to_layer_0 {
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            bindings = <&tog NUMBER &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_layer_0";
-        };
 
         // When LCLK pressed, exit AML (after 250ms cause by sticky layer
 
-        mkp_exit_AML: mkp_exit_AML {
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            bindings =
-                <&macro_press>,
-                <&macro_param_1to1 &mkp MACRO_PLACEHOLDER>,
-                <&macro_pause_for_release>,
-                <&macro_release>,
-                <&macro_param_1to1 &mkp MACRO_PLACEHOLDER>,
-                <&macro_tap>,
-                <&sl NUMBER>;
 
-            label = "MKP_EXIT_AML";
-        };
 
-        rclk: new_macro {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&mkp RCLK>;
-            label = "NEW_MACRO";
-        };
-
-        wds: wds {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LEFT_WIN>;
-            label = "WDS";
-        };
 
         zoom_in: zoom_in {
             compatible = "zmk,behavior-macro";
@@ -360,7 +277,7 @@
             display-name = "Number";
             sensor-bindings = <&scroll_down_up>;
             bindings = <
-                &kp ESCAPE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &trans  &trans  &trans  &trans  &kp GRAVE  &trans  &trans  &trans  &trans  &kp KP_NUMLOCK  &kp TAB  &kp Q  &kp W  &kp E  &msc SCRL_LEFT  &msc SCRL_RIGHT  &trans  &trans  &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_PLUS  &kp MINUS  &kp COMMA  &kp CAPS  &kp A  &kp S  &msc SCRL_UP  &mkp LCLK  &mmv MOVE_UP  &mkp RCLK  &trans  &trans  &trans  &trans  &trans  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none  &kp LSHIFT  &kp Z  &kp X  &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans  &trans  &trans  &kp NUMBER_0  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp PERIOD  &kp EQUAL  &kp LSHFT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
+                &kp ESCAPE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &trans  &trans  &trans  &trans  &kp GRAVE  &trans  &trans  &trans  &trans  &kp KP_NUMLOCK  &kp TAB  &kp Q  &kp W  &kp E  &msc SCRL_LEFT  &msc SCRL_RIGHT  &trans  &trans  &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_PLUS  &kp MINUS  &kp COMMA  &kp CAPS  &kp A  &kp S  &msc SCRL_UP  &mkp LCLK  &mmv MOVE_UP  &mkp RCLK  &trans  &trans  &trans  &trans  &trans  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none  &kp LSHIFT  &kp Z  &kp X  &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans  &trans  &trans  &kp NUMBER_0  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp PERIOD  &kp LS(MINUS)  &kp LSHFT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
             >;
         };
 
@@ -382,7 +299,7 @@
             bindings = <
 &kp ESCAPE  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none
 &trans  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none
-&trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &trans  &kp LA(RIGHT)  &none
+&trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &none  &kp LA(RIGHT)  &none
 &trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT
 &trans  &none  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt 8 LEFT_ALT  &none
             >;
@@ -392,7 +309,7 @@
             display-name = "System";
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
             bindings = <
-                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &trans  &trans  &trans  &bt BT_CLR_ALL  &none  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &bt BT_CLR  &none  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR  &none  &trans  &trans  &trans  &trans  &ind_bat  &out OUT_TOG  &none  &none  &none  &none  &none  &trans  &none  &none  &sys_reset  &bootloader  &out OUT_TOG  &none  &trans  &trans  &trans  &trans  &ind_con  &studio_unlock  &sys_reset  &bootloader  &none  &none  &none  &trans  &kp C_MUTE  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &none  &trans  &trans  &trans  &trans  &none  &bt BT_SEL 4  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &bt BT_CLR  &none  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR  &none  &trans  &trans  &trans  &trans  &ind_bat  &out OUT_TOG  &none  &none  &none  &none  &none  &trans  &none  &none  &sys_reset  &bootloader  &out OUT_TOG  &none  &trans  &trans  &trans  &trans  &ind_con  &studio_unlock  &sys_reset  &bootloader  &none  &none  &none  &trans  &kp C_MUTE  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -408,7 +325,7 @@
         symbol_layer {
             display-name = "Symbol";
             bindings = <
-                &trans  &trans  &trans  &trans  &trans  &trans  &kp EXCLAMATION  &kp AT_SIGN  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp CARET  &kp AMPERSAND  &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE  &kp LESS_THAN  &kp GREATER_THAN  &trans  &trans  &trans  &kp UNDERSCORE  &kp MINUS  &kp PLUS  &kp EQUAL  &kp BSLH  &kp PIPE  &trans  &trans  &kp GRAVE  &kp TILDE  &kp DOUBLE_QUOTES  &kp SQT  &kp SEMICOLON  &kp COLON  &kp QUESTION  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp COMMA  &kp PERIOD  &kp SLASH  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &kp EXCLAMATION  &kp LEFT_BRACKET  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp EQUAL  &kp CARET  &kp LS(SQT)  &kp ASTERISK  &kp LEFT_PARENTHESIS  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp RIGHT_BRACKET  &kp BSLH  &kp RIGHT_BRACE  &kp PIPE  &kp LESS_THAN  &kp GREATER_THAN  &trans  &trans  &trans  &kp LS(INT_RO)  &kp MINUS  &kp COLON  &kp UNDERSCORE  &kp INT_RO  &kp LS(INT_YEN)  &trans  &trans  &kp LS(LEFT_BRACKET)  &kp PLUS  &kp AT_SIGN  &kp AMPERSAND  &kp SEMICOLON  &kp SQT  &kp QUESTION  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp COMMA  &kp PERIOD  &kp SLASH  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
             sensor-bindings = <&scroll_left_right>;
@@ -418,7 +335,7 @@
             display-name = "Function";
             sensor-bindings = <&scroll_down_up>;
             bindings = <
-                &trans  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &trans  &trans  &trans  &trans  &kp GRAVE  &trans  &trans  &trans  &trans  &kp KP_NUMLOCK  &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans  &trans  &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_PLUS  &kp MINUS  &kp COMMA  &trans  &kp F11  &kp F12  &kp F13  &kp F14  &kp F15  &kp F23  &trans  &trans  &trans  &trans  &trans  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none  &trans  &kp F16  &kp F17  &kp F18  &kp F19  &kp F20  &kp F24  &trans  &trans  &trans  &trans  &kp NUMBER_0  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp PERIOD  &kp EQUAL  &kp LSHFT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
+                &trans  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &trans  &trans  &trans  &trans  &kp GRAVE  &trans  &trans  &trans  &trans  &kp KP_NUMLOCK  &trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans  &trans  &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_PLUS  &kp MINUS  &kp COMMA  &trans  &kp F11  &kp F12  &kp F13  &kp F14  &kp F15  &kp F23  &trans  &trans  &trans  &trans  &trans  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none  &trans  &kp F16  &kp F17  &kp F18  &kp F19  &kp F20  &kp F24  &trans  &trans  &trans  &trans  &kp NUMBER_0  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp PERIOD  &kp LS(MINUS)  &kp LSHFT  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
             >;
         };
 
