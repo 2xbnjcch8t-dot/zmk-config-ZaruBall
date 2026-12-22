@@ -1,4 +1,4 @@
-//#include <dt-bindings/zmk/mouse.h>
+#include <dt-bindings/zmk/mouse.h>
 
 #include <behaviors/rgbled_widget.dtsi>
 #include <behaviors/naginata.dtsi>
@@ -9,10 +9,10 @@
 #include <dt-bindings/zmk/pointing.h>
 
 #define BASE     0
-#define MOUSE    1
-#define LOWER    2
-#define RAISE    3
-#define ADJUST   4
+#define NUMBER   1
+#define PRECISION 2
+#define WINDOW   3
+#define SYSTEM   4
 #define SCROLL   2
 
 // スクロール量の設定
@@ -46,14 +46,14 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&mt LALT LANG2>, <&mo RAISE>, <&mo MOUSE>;
+            bindings = <&mt LALT LANG2>, <&mo WINDOW>, <&mo NUMBER>;
         };
 
         td1: tap_dance_1 {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&mt RCTL LANG1>, <&mo RAISE>, <&mo MOUSE>;
+            bindings = <&mt RCTL LANG1>, <&mo WINDOW>, <&mo NUMBER>;
         };
 
         // Customed Hold-Tap for SandS
@@ -199,6 +199,32 @@
 
             tap-ms = <3>;
         };
+
+        vdesktop: vdesktop {
+            compatible = "zmk,behavior-sensor-rotate";
+            label = "VDESKTOP";
+            #sensor-binding-cells = <0>;
+            bindings = <&kp LC(LG(RIGHT_ARROW))>, <&kp LC(LG(LEFT_ARROW))>;
+
+            tap-ms = <3>;
+        };
+
+        zoom: zoom {
+            compatible = "zmk,behavior-sensor-rotate";
+            label = "ZOOM";
+            #sensor-binding-cells = <0>;
+            bindings = <&zoom_in>, <&zoom_out>;
+
+            tap-ms = <3>;
+        };
+
+        scroll_left_right: behavior_sensor_rotate_mouse_wheel_left_right {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_RIGHT>, <&msc SCRL_LEFT>;
+
+            tap-ms = <20>;
+        };
     };
 };
 
@@ -210,7 +236,7 @@
         to_layer_0: to_layer_0 {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
-            bindings = <&tog MOUSE &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            bindings = <&tog NUMBER &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
             label = "TO_layer_0";
         };
 
@@ -226,7 +252,7 @@
                 <&macro_release>,
                 <&macro_param_1to1 &mkp MACRO_PLACEHOLDER>,
                 <&macro_tap>,
-                <&sl MOUSE>;
+                <&sl NUMBER>;
 
             label = "MKP_EXIT_AML";
         };
@@ -243,6 +269,20 @@
             #binding-cells = <0>;
             bindings = <&kp LEFT_WIN>;
             label = "WDS";
+        };
+
+        zoom_in: zoom_in {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LEFT_CONTROL>, <&macro_tap &msc SCRL_UP>, <&macro_release &kp LEFT_CONTROL>;
+            label = "ZOOM_IN";
+        };
+
+        zoom_out: zoom_out {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LEFT_CONTROL>, <&macro_tap &msc SCRL_DOWN>, <&macro_release &kp LEFT_CONTROL>;
+            label = "ZOOM_OUT";
         };
     };
 };
@@ -277,88 +317,88 @@
 
         base_layer {
             display-name = "Base";
-            sensor-bindings = <&alttab>;
+            sensor-bindings = <&vdesktop>;
             bindings = <
-&kp LC(SPACE)  &kp N1      &kp F2   &ennzan   &tyontyon     &doruatto                          &kp KP_N7     &kp KP_N8  &kp KP_N9   &kp KP_DIVIDE                            &f7_f8              &suranaka  &koron     &kakko     &yokobounado  &hatena
-&kp TAB        &kp Q       &kp W    &kp E     &kp R         &kp T                              &kp KP_N4     &kp KP_N5  &kp KP_N6   &kp KP_MULTIPLY                          &kp Y               &kp U      &kp I      &lt 2 O    &lt 4 P       &kagikakko
-&kp CAPS       &kp A       &kp S    &kp D     &kp F         &kp G            &kp F21    &kp KP_N1     &kp KP_N2  &kp KP_N3   &kp KP_MINUS       &kp BACKSPACE         &kp H               &lt 3 J    &kp K      &lt 3 L    &ten_maru     &kp UP_ARROW
-&kp LSHFT      &lt 5 Z     &lt 6 X  &kp C     &kp V         &kp B            &kp F22          &kp KP_ENTER  &kp KP_N0  &kp KP_DOT  &kp KP_PLUS        &lt 5 B               &kp N             &kp M      &mkp LCLK  &lt_rclk 1 RCLK  &kp LEFT      &kp RIGHT
-&kp LCTRL      &kp C_MUTE           &kp LWIN  &kp LEFT_ALT  &mt LSHFT SPACE  &lt 1 SPACE                                                               &mt LEFT_SHIFT SPACE  &mt LEFT_WIN ENTER                                                 &kp DOWN
+&kp LC(SPACE)  &kp N1  &kp F2  &ennzan  &tyontyon  &doruatto  &kp KP_N7  &kp KP_N8  &kp KP_N9  &kp KP_DIVIDE  &f7_f8  &suranaka  &koron  &kakko  &yokobounado  &hatena
+&kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp KP_MULTIPLY  &kp Y  &kp U  &kp I  &lt 2 O  &lt 4 P  &kagikakko
+&kp CAPS  &kp A  &kp S  &kp D  &kp F  &kp G  &kp F21  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp KP_MINUS  &kp BACKSPACE  &kp H  &lt 3 J  &kp K  &lt 3 L  &ten_maru  &kp UP_ARROW
+&kp LSHFT  &lt 5 Z  &lt 6 X  &kp C  &kp V  &kp B  &kp F22  &kp KP_ENTER  &kp KP_N0  &kp KP_DOT  &kp KP_PLUS  &lt 5 B  &kp N  &kp M  &mkp LCLK  &lt_rclk 1 RCLK  &kp LEFT  &kp RIGHT
+&kp LCTRL  &kp C_MUTE  &kp LWIN  &kp LEFT_ALT  &mt LSHFT SPACE  &lt 1 SPACE  &mt LEFT_SHIFT SPACE  &mt LEFT_WIN ENTER  &kp DOWN
             >;
         };
 
-        mouse_layer {
-            display-name = "Mouse";
+        number_layer {
+            display-name = "Number";
             sensor-bindings = <&scroll_down_up>;
             bindings = <
-&to_layer_0 ESC     &to_layer_0 N1  &to_layer_0 N2  &to_layer_0 N3  &to_layer_0 N4  &to_layer_0 N5                     &trans  &trans  &trans  &trans                      &kp GRAVE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3    &kp COLON          &kp KP_NUMLOCK
-&to_layer_0 TAB     &to_layer_0 Q   &to_layer_0 W   &to_layer_0 E   &to_layer_0 R   &to_layer_0 T                      &trans  &trans  &trans  &trans                      &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_PLUS      &kp MINUS          &none
-&to_layer_0 CAPS    &to_layer_0 A   &mkp RCLK       &mkp MCLK       &mkp LCLK       &msc SCRL_UP    &msc SCRL_LEFT     &trans  &trans  &trans  &trans    &trans            &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
-&to_layer_0 LSHIFT  &to_layer_0 Z   &to_layer_0 X   &mkp MB4        &mkp MB5        &kp NUMBER_0     &msc SCRL_RIGHT    &trans  &trans  &trans  &trans    &kp LC(NUMBER_1)  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp UNDERSCORE  &kp SLASH          &kp LSHFT
-&trans              &trans                          &trans          &trans          &trans          &trans                                               &trans            &trans                                                                    &none
+&kp ESCAPE  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &trans  &trans  &trans  &trans  &kp GRAVE  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp COLON  &kp KP_NUMLOCK
+&kp TAB  &kp Q  &kp W  &kp E  &msc SCRL_LEFT  &msc SCRL_RIGHT  &trans  &trans  &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp KP_PLUS  &kp MINUS  &kp COMMA
+&kp CAPS  &kp A  &kp S  &msc SCRL_UP  &mkp LCLK  &mmv MOVE_UP  &mkp RCLK  &trans  &trans  &trans  &trans  &trans  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp KP_MULTIPLY  &kp KP_DIVIDE  &none
+&kp LSHIFT  &kp Z  &kp X  &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans  &trans  &trans  &kp NUMBER_0  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp PERIOD  &kp EQUAL  &kp LSHFT
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
             >;
         };
 
-        lower_layer {
-            display-name = "Lower";
+        precision_layer {
+            display-name = "Precision";
+            sensor-bindings = <&zoom>;
+            bindings = <
+&trans  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none
+&trans  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none
+&trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none  &kp LEFT_ALT
+&trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &none  &mkp LCLK  &mkp RCLK  &none  &none
+&trans  &kp RSHFT  &trans  &trans  &trans  &trans  &kp LC(LS(TAB))  &kp LC(TAB)  &studio_unlock
+            >;
+        };
+
+        window_layer {
+            display-name = "Window";
+            sensor-bindings = <&zoom>;
+            bindings = <
+&kp ESCAPE  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none
+&trans  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none
+&trans  &kp F11  &kp F12  &kp F13  &kp F14  &kp F15  &none  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &trans  &kp LA(RIGHT)  &none
+&trans  &kp F16  &kp F17  &kp F18  &kp F19  &kp F20  &none  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT
+&trans  &none  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &kp LEFT_ALT  &none
+            >;
+        };
+
+        system_layer {
+            display-name = "System";
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
             bindings = <
-&trans  &kp F1     &kp F2   &kp F3  &kp F4  &kp F5             &trans  &trans  &trans  &trans                       &none            &none  &none  &none  &none  &none
-&trans  &kp F6     &kp F7   &kp F8  &kp F9  &kp F10            &trans  &trans  &trans  &trans                       &none            &none  &none  &none  &none  &none
-&trans  &kp F11    &kp F12  &kp F13   &kp F14   &kp F15    &none     &trans  &trans  &trans  &trans    &none              &none            &none  &none  &none  &none  &kp LEFT_ALT
-&trans  &kp F16      &kp F17    &kp F18   &kp F19   &kp F20    &none     &trans  &trans  &trans  &trans    &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &none  &mkp LCLK  &mkp RCLK  &none  &none
-&trans  &kp RSHFT           &trans  &trans  &trans   &trans                                      &kp LC(LS(TAB))    &kp LC(TAB)                                  &studio_unlock
+&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans  &trans  &trans  &trans  &bt BT_CLR_ALL  &none  &none  &none  &none  &none
+&trans  &none  &none  &none  &none  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &bt BT_CLR  &none  &none  &none  &none  &none
+&trans  &none  &none  &none  &none  &bt BT_CLR  &none  &trans  &trans  &trans  &trans  &ind_bat  &out OUT_TOG  &none  &none  &none  &none  &none
+&trans  &none  &none  &none  &none  &out OUT_TOG  &none  &trans  &trans  &trans  &trans  &ind_con  &studio_unlock  &none  &none  &none  &none  &none
+&trans  &kp C_MUTE  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
-        raise_layer {
-            display-name = "Raise";
-            sensor-bindings = <&inc_dec_kp RIGHT LEFT>;
+        naginata_layer {
+            display-name = "Naginata";
             bindings = <
-&kp ESCAPE  &none  &none  &none   &none   &none             &trans  &trans  &trans  &trans                          &none         &none      &none             &none             &none             &none
-&trans      &none  &none  &none   &none   &none             &trans  &trans  &trans  &trans                          &kp ESCAPE    &none      &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none
-&trans      &none  &none  &none   &none   &none   &none     &trans  &trans  &trans  &trans    &none                 &none         &kp LC(C)  &kp LA(LEFT)      &trans            &kp LA(RIGHT)     &none
-&trans      &none  &none  &none   &none   &none   &none     &trans  &trans  &trans  &trans    &kp LC(F4)            &kp LG(T)     &kp LC(V)  &kp TAB           &kp LG(R)         &none             &kp LEFT_SHIFT
-&trans      &none         &trans  &trans  &trans  &trans                                      &mt LEFT_SHIFT LG(V)  &kp LEFT_ALT                                                                   &none
-            >;
-        };
-
-        adjust_layer {
-            display-name = "Adjust";
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
-            bindings = <
-&trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4              &trans  &trans  &trans  &trans              &bt BT_CLR_ALL  &none  &none  &none  &none  &none
-&trans  &none         &none         &none         &none         &bt BT_CLR_ALL            &trans  &trans  &trans  &trans              &bt BT_CLR      &none  &none  &none  &none  &none
-&trans  &none         &none         &none         &none         &bt BT_CLR      &none     &trans  &trans  &trans  &trans    &ind_bat  &out OUT_TOG    &none  &none  &none  &none  &none
-&trans  &none         &none         &none         &none         &out OUT_TOG    &none     &trans  &trans  &trans  &trans    &ind_con  &studio_unlock  &none  &none  &none  &none  &none
-&trans  &kp C_MUTE                  &trans        &trans        &trans          &trans                                      &trans    &trans                                      &trans
-            >;
-        };
-
-        extra1 {
-            display-name = "Extra1";
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans               &kp GRAVE  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans            &trans  &trans  &trans  &trans               &kp Q      &kp W   &kp E   &kp R   &kp T   &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans    &kp GRAVE  &kp A      &kp S   &kp D   &kp F   &kp G   &none
-&trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans    &trans     &kp Z      &kp X   &kp C   &kp V   &kp B   &none
-&trans  &trans          &trans  &trans  &trans  &trans                                      &trans     &trans                                     &none
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp GRAVE  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp Q  &kp W  &kp E  &kp R  &kp T  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp GRAVE  &kp A  &kp S  &kp D  &kp F  &kp G  &none
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp Z  &kp X  &kp C  &kp V  &kp B  &none
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
             >;
 
             sensor-bindings = <&excel>;
         };
 
-        extra2 {
-            display-name = "Extra2";
+        symbol_layer {
+            display-name = "Symbol";
             bindings = <
-&kp UNDERSCORE  &kp NON_US_BACKSLASH  &kp LESS_THAN   &kp GREATER_THAN  &kp QUESTION  &kp PLUS            &trans  &trans  &trans  &trans               &kp EXCLAMATION  &kp DOUBLE_QUOTES     &kp HASH               &kp DOLLAR         &kp PERCENT       &kp AMPERSAND
-&kp TILDE       &kp DOUBLE_QUOTES     &kp UNDERSCORE  &kp BSLH          &none         &none               &trans  &trans  &trans  &trans               &kp SQT          &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp MINUS          &kp EQUAL         &kagikakko
-&trans          &trans                &trans          &trans            &trans        &trans    &trans    &trans  &trans  &trans  &trans    &kp TILDE  &kp BSLH         &kp PIPE              &kp AT_SIGN            &kp GRAVE          &kp LEFT_BRACKET  &kp LEFT_BRACE
-&trans          &trans                &trans          &trans            &trans        &trans    &trans    &trans  &trans  &trans  &trans    &none      &kp PLUS         &kp COLON             &kp ASTERISK           &kp RIGHT_BRACKET  &kp RIGHT_BRACE   &kp SLASH
-&trans          &trans                                &trans            &trans        &trans    &trans                                      &trans     &trans                                                                                             &trans
+&kp UNDERSCORE  &kp NON_US_BACKSLASH  &kp LESS_THAN  &kp GREATER_THAN  &kp QUESTION  &kp PLUS  &trans  &trans  &trans  &trans  &kp EXCLAMATION  &kp DOUBLE_QUOTES  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp AMPERSAND
+&kp TILDE  &kp DOUBLE_QUOTES  &kp UNDERSCORE  &kp BSLH  &none  &none  &trans  &trans  &trans  &trans  &kp SQT  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp MINUS  &kp EQUAL  &kagikakko
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp TILDE  &kp BSLH  &kp PIPE  &kp AT_SIGN  &kp GRAVE  &kp LEFT_BRACKET  &kp LEFT_BRACE
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none  &kp PLUS  &kp COLON  &kp ASTERISK  &kp RIGHT_BRACKET  &kp RIGHT_BRACE  &kp SLASH
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
-            sensor-bindings = <&pdf>;
+            sensor-bindings = <&scroll_left_right>;
         };
     };
 };
