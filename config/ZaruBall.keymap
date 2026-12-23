@@ -60,18 +60,7 @@
             display-name = "TD_STICKY_REPEAT";
         };
 
-        // Customed Hold-Tap for SandS
 
-        SandS: SandS {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-unless-interrupted";
-            tapping-term-ms = <500>;
-            quick-tap-ms = <500>;
-            bindings = <&kp>, <&kp>;
-
-            display-name = "SandS";
-        };
 
 
         // Hold = numeric layer (layer 1), Tap = right click
