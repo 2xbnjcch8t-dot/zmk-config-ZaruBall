@@ -412,10 +412,10 @@
             &trans
             &trans
             &trans
-            &none
-            &none
-            &none
-            &none
+            &kp HOME
+            &kp PAGE_UP
+            &kp PAGE_DOWN
+            &kp END
             &none
             &none
             &trans
