@@ -42,12 +42,41 @@
             display-name = "HT_SK_SYMBOL";
         };
 
+        mo_naginata: mo_naginata {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &mo 5>,
+                       <&macro_pause_for_release>,
+                       <&macro_release &mo 5>,
+                       <&macro_tap &kp LC(F24)>;
+            display-name = "MO_NAGINATA";
+        };
+
+        mo_altfn: mo_altfn {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &mo 8>,
+                       <&macro_press &kp LEFT_ALT>,
+                       <&macro_pause_for_release>,
+                       <&macro_release &kp LEFT_ALT>,
+                       <&macro_release &mo 8>;
+            display-name = "MO_ALTFN";
+        };
+
+        lt_altfn: lt_altfn {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&mo_altfn>, <&kp>;
+            display-name = "LT_ALTFN";
+        };
+
         lt_naginata: lt_naginata {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
             flavor = "tap-preferred";
-            bindings = <&mo>, <&none>;
+            bindings = <&mo_naginata>, <&none>;
             display-name = "LT_NAGINATA";
         };
 
@@ -366,7 +395,7 @@
 &trans  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none
 &trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &none  &kp LA(RIGHT)  &none
 &trans  &none  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT
-&trans  &none  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt 8 LEFT_ALT  &none
+&trans  &none  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt_altfn 8 LEFT_ALT  &none
             >;
         };
 
@@ -381,8 +410,84 @@
         naginata_layer {
             display-name = "Naginata";
             bindings = <
-                &trans  &kp LC(F13)  &kp LC(F14)  &kp LC(F15)  &kp LC(F16)  &kp LC(F17)  &trans  &trans  &trans  &trans  &kp GRAVE  &trans  &trans  &trans  &trans  &trans  &trans  &kp LC(F18)  &kp LC(F19)  &kp LC(F20)  &kp LC(F21)  &kp LC(F22)  &trans  &trans  &trans  &trans  &kp Q  &kp W  &kp E  &kp R  &kp T  &trans  &trans  &kp LC(LA(F13))  &kp LC(LA(F14))  &kp LC(LA(F15))  &kp LC(LA(F16))  &kp LC(LA(F17))  &kp LC(LA(F23))  &trans  &trans  &trans  &trans  &kp GRAVE  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &trans  &kp LC(LA(F18))  &kp LC(LA(F19))  &kp LC(LA(F20))  &kp LC(LA(F21))  &kp LC(LA(F22))  &kp LC(LA(F24))  &trans  &trans  &trans  &trans  &trans  &kp Z  &kp X  &kp C  &kp V  &kp B  &none  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &none
-            >;
+            &trans
+            &kp LC(F13)
+            &kp LC(F14)
+            &kp LC(F15)
+            &kp LC(F16)
+            &kp LC(F17)
+            &trans
+            &trans
+            &trans
+            &trans
+            &kp GRAVE
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &kp LC(F18)
+            &kp LC(F19)
+            &kp LC(F20)
+            &kp LC(F21)
+            &kp LC(F22)
+            &trans
+            &trans
+            &trans
+            &trans
+            &kp Q
+            &kp W
+            &kp E
+            &kp R
+            &kp T
+            &trans
+            &trans
+            &kp LC(LA(F13))
+            &kp LC(LA(F14))
+            &kp LC(LA(F15))
+            &kp LC(LA(F16))
+            &kp LC(LA(F17))
+            &kp LC(LA(F23))
+            &trans
+            &trans
+            &trans
+            &trans
+            &kp GRAVE
+            &kp A
+            &kp S
+            &kp D
+            &kp F
+            &kp G
+            &none
+            &trans
+            &kp LC(LA(F18))
+            &kp LC(LA(F19))
+            &kp LC(LA(F20))
+            &kp LC(LA(F21))
+            &kp LC(LA(F22))
+            &kp LC(LA(F24))
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &kp Z
+            &kp X
+            &kp C
+            &kp V
+            &kp B
+            &kp LEFT_SHIFT
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &none
+        >;
 
             sensor-bindings = <&excel>;
         };
@@ -408,7 +513,7 @@
             display-name = "AltFn";
             sensor-bindings = <&zoom>;
             bindings = <
-                &trans  &kp LA(F1)  &kp LA(F2)  &kp LA(F3)  &kp LA(F4)  &kp LA(F5)  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none  &trans  &kp LA(F6)  &kp LA(F7)  &kp LA(F8)  &kp LA(F9)  &kp LA(F10)  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none  &trans  &kp LA(F11)  &kp LA(F12)  &kp LA(F13)  &kp LA(F14)  &kp LA(F15)  &kp LA(F21)  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &none  &kp LA(RIGHT)  &none  &trans  &kp LA(F16)  &kp LA(F17)  &kp LA(F18)  &kp LA(F19)  &kp LA(F20)  &kp LA(F22)  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt 8 LEFT_ALT  &none
+                &trans  &kp LA(F1)  &kp LA(F2)  &kp LA(F3)  &kp LA(F4)  &kp LA(F5)  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none  &trans  &kp LA(F6)  &kp LA(F7)  &kp LA(F8)  &kp LA(F9)  &kp LA(F10)  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none  &trans  &kp LA(F11)  &kp LA(F12)  &kp LA(F13)  &kp LA(F14)  &kp LA(F15)  &kp LA(F21)  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &none  &kp LA(RIGHT)  &none  &trans  &kp LA(F16)  &kp LA(F17)  &kp LA(F18)  &kp LA(F19)  &kp LA(F20)  &kp LA(F22)  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt_altfn 8 LEFT_ALT  &none
             >;
         };
     };
