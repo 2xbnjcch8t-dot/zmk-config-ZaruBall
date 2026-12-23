@@ -298,7 +298,7 @@
             display-name = "System";
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
             bindings = <
-                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &none  &trans  &trans  &trans  &trans  &none  &bt BT_SEL 4  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR_ALL  &trans  &trans  &trans  &trans  &bt BT_CLR  &none  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR  &none  &trans  &trans  &trans  &trans  &ind_bat  &out OUT_TOG  &none  &none  &none  &none  &none  &trans  &none  &none  &sys_reset  &bootloader  &out OUT_TOG  &none  &trans  &trans  &trans  &trans  &ind_con  &studio_unlock  &sys_reset  &bootloader  &none  &none  &none  &trans  &kp C_MUTE  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &none  &trans  &trans  &trans  &trans  &none  &bt BT_SEL 4  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &none  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none  &trans  &none  &none  &none  &none  &bt BT_CLR  &none  &trans  &trans  &trans  &trans  &ind_bat  &out OUT_TOG  &none  &none  &none  &none  &none  &trans  &none  &bt BT_CLR_ALL  &sys_reset  &bootloader  &out OUT_TOG  &none  &trans  &trans  &trans  &trans  &ind_con  &studio_unlock  &sys_reset  &bootloader  &none  &none  &none  &trans  &kp C_MUTE  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
 
@@ -332,7 +332,7 @@
             display-name = "AltFn";
             sensor-bindings = <&zoom>;
             bindings = <
-                &trans  &kp LA(F1)  &kp LA(F2)  &kp LA(F3)  &kp LA(F4)  &kp LA(F5)  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none  &trans  &kp LA(F6)  &kp LA(F7)  &kp LA(F8)  &kp LA(F9)  &kp LA(F10)  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none  &trans  &kp LA(F11)  &kp LA(F12)  &kp LA(F13)  &kp LA(F14)  &kp LA(F15)  &kp LA(F21)  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &trans  &kp LA(RIGHT)  &none  &trans  &kp LA(F16)  &kp LA(F17)  &kp LA(F18)  &kp LA(F19)  &kp LA(F20)  &kp LA(F22)  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt 8 LEFT_ALT  &none
+                &trans  &kp LA(F1)  &kp LA(F2)  &kp LA(F3)  &kp LA(F4)  &kp LA(F5)  &trans  &trans  &trans  &trans  &none  &none  &none  &none  &none  &none  &trans  &kp LA(F6)  &kp LA(F7)  &kp LA(F8)  &kp LA(F9)  &kp LA(F10)  &trans  &trans  &trans  &trans  &kp ESCAPE  &none  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &kp LA(UP_ARROW)  &none  &trans  &kp LA(F11)  &kp LA(F12)  &kp LA(F13)  &kp LA(F14)  &kp LA(F15)  &kp LA(F21)  &trans  &trans  &trans  &trans  &none  &none  &kp LC(C)  &kp LA(LEFT)  &none  &kp LA(RIGHT)  &none  &trans  &kp LA(F16)  &kp LA(F17)  &kp LA(F18)  &kp LA(F19)  &kp LA(F20)  &kp LA(F22)  &trans  &trans  &trans  &trans  &kp LC(F4)  &kp LG(T)  &kp LC(V)  &kp TAB  &kp LG(R)  &none  &kp LEFT_SHIFT  &trans  &trans  &trans  &trans  &trans  &trans  &mt LEFT_SHIFT LG(V)  &lt 8 LEFT_ALT  &none
             >;
         };
     };
