@@ -475,8 +475,8 @@
             &trans
             &trans
             &mo 11
-            &trans
             &mo 10
+            &mt LEFT_SHIFT LG(V)
             &lt_altfn 8 LEFT_ALT
             &none
         >;
