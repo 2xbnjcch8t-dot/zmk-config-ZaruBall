@@ -59,7 +59,7 @@
 
         /*   optional features   */
         snipe-layers = <2 9>;
-        scroll-layers = <3>;
+        scroll-layers = <3 10 11>;
         //automouse-layer = <1>;
     };
 };
@@ -72,6 +72,16 @@
     snipe_scaling {
         layers = <9>;
         input-processors = <&zip_xy_scaler 1 2>;
+    };
+
+    scroll_x3 {
+        layers = <10>;
+        input-processors = <&zip_scroll_scaler 3 1>;
+    };
+
+    scroll_x6 {
+        layers = <11>;
+        input-processors = <&zip_scroll_scaler 6 1>;
     };
   };
 };
