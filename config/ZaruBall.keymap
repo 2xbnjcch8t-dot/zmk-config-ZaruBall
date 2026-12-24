@@ -34,14 +34,6 @@
 
 
 
-        ht_sk_symbol: ht_sk_symbol {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            bindings = <&mo>, <&sk>;
-            display-name = "HT_SK_SYMBOL";
-        };
-
         mo_naginata: mo_naginata {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -81,14 +73,14 @@
             display-name = "LT_NAGINATA";
         };
 
-        lt_func: lt_func {
+        lt_n: lt_n {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
             flavor = "tap-preferred";
-            require-prior-idle-ms = <200>;
+            tapping-term-ms = <200>;
+            require-prior-idle-ms = <150>;
             bindings = <&mo>, <&kp>;
-            display-name = "LT_FUNC";
+            display-name = "LT_N";
         };
 
         lt_desktop: lt_desktop {
@@ -100,13 +92,22 @@
             display-name = "LT_DESKTOP";
         };
 
-        td_sticky_repeat: td_sticky_repeat {
+        td_sk_repeat: td_sk_repeat {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&ht_sk_symbol 6 LSHFT>, <&key_repeat>;
+            bindings = <&sk LSHFT>, <&key_repeat>;
+            display-name = "TD_SK_REPEAT";
+        };
 
-            display-name = "TD_STICKY_REPEAT";
+        ht_symbol: ht_symbol {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <200>;
+            bindings = <&mo>, <&td_sk_repeat>;
+            display-name = "HT_SYMBOL";
         };
 
 
@@ -380,7 +381,7 @@
             &kp KP_DOT
             &kp KP_PLUS
             &lt_naginata 5 B
-            &lt_func 7 N
+            &lt_n 7 N
             &kp M
             &mkp LCLK
             &lt_desktop 13 RCLK
@@ -390,7 +391,7 @@
             &kp C_MUTE
             &kp LWIN
             &kp LEFT_ALT
-            &td_sticky_repeat
+            &ht_symbol 6 0
             &lt 1 SPACE
             &mt LEFT_SHIFT SPACE
             &mt LEFT_WIN ENTER
