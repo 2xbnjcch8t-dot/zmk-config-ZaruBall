@@ -77,8 +77,27 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
             flavor = "tap-preferred";
-            bindings = <&mo_naginata>, <&none>;
+            bindings = <&mo_naginata>, <&kp>;
             display-name = "LT_NAGINATA";
+        };
+
+        lt_func: lt_func {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            require-prior-idle-ms = <200>;
+            bindings = <&mo>, <&kp>;
+            display-name = "LT_FUNC";
+        };
+
+        lt_desktop: lt_desktop {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            bindings = <&mo>, <&mkp>;
+            display-name = "LT_DESKTOP";
         };
 
         td_sticky_repeat: td_sticky_repeat {
@@ -124,6 +143,7 @@
             compatible = "zmk,behavior-tap-dance";
             label = "F7_F8";
             #binding-cells = <0>;
+            tapping-term-ms = <250>;
             bindings = <&kp F7>, <&kp F8>, <&kp F9>;
         };
 
@@ -152,6 +172,7 @@
             compatible = "zmk,behavior-tap-dance";
             label = "HATENA";
             #binding-cells = <0>;
+            tapping-term-ms = <250>;
             bindings = <&kp QUESTION>, <&kp LS(NUMBER_1)>;
         };
 
@@ -173,6 +194,7 @@
             compatible = "zmk,behavior-tap-dance";
             label = "DORUATTO";
             #binding-cells = <0>;
+            tapping-term-ms = <250>;
             bindings = <&kp LS(NUMBER_4)>, <&kp LEFT_BRACKET>;
         };
 
@@ -266,7 +288,6 @@
         system {
             bindings = <&tog 4>;
             key-positions = <0 5 10 15>;
-            require-prior-idle-ms = <200>;
         };
 
         backspace {
@@ -358,11 +379,11 @@
             &kp KP_N0
             &kp KP_DOT
             &kp KP_PLUS
-            &lt_naginata 5 0
-            &lt 7 N
+            &lt_naginata 5 B
+            &lt_func 7 N
             &kp M
             &mkp LCLK
-            &mkp RCLK
+            &lt_desktop 13 RCLK
             &kp LEFT
             &kp RIGHT
             &kp LCTRL
@@ -493,11 +514,11 @@
             display-name = "Naginata";
             bindings = <
             &trans
-            &kp LC(F13)
-            &kp LC(F14)
-            &kp LC(F15)
-            &kp LC(F16)
-            &kp LC(F17)
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
             &trans
             &trans
             &trans
@@ -509,11 +530,11 @@
             &trans
             &trans
             &trans
-            &kp LC(F18)
-            &kp LC(F19)
-            &kp LC(F20)
-            &kp LC(F21)
-            &kp LC(F22)
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
             &trans
             &trans
             &trans
@@ -525,12 +546,12 @@
             &kp T
             &trans
             &trans
-            &kp LC(LA(F13))
-            &kp LC(LA(F14))
-            &kp LC(LA(F15))
-            &kp LC(LA(F16))
-            &kp LC(LA(F17))
-            &kp LC(LA(F23))
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
             &trans
             &trans
             &trans
@@ -543,12 +564,12 @@
             &kp G
             &none
             &trans
-            &kp LC(LA(F18))
-            &kp LC(LA(F19))
-            &kp LC(LA(F20))
-            &kp LC(LA(F21))
-            &kp LC(LA(F22))
-            &kp LC(LA(F24))
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
+            &trans
             &trans
             &trans
             &trans
@@ -720,6 +741,18 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        desktop_layer {
+            display-name = "Desktop";
+            sensor-bindings = <&vdesktop>;
+            bindings = <
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &kp LC(LG(LEFT_ARROW))
+                &kp LC(LG(RIGHT_ARROW))  &none  &kp LG(LC(D))  &kp LG(LC(F4))  &none  &none  &none  &none  &none  &none  &none  &none  &none
             >;
         };
 
